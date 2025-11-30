@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+    <h2>JavaScript Callbacks</h2>
+
+    <p>Do a calculation and then display the result.</p>
+
+    <p id="result"></p>
+
+    <script>
+
+        function myDisplayer(value) {
+
+            document.getElementById("result").innerHTML = value;
+
+        }
+
+        function myCalculator(num1, num2, myCallback) {
+
+            let sum = num1 + num2;
+
+            myCallback(sum);
+
+        }
+
+        myCalculator(5, 5, myDisplayer);
+
+    </script>
+
+</body>
+
+</html>
+
+Anubhav Lal.Nov 23, 06:01 PM
+Profile Image
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+    <h2>JavaScript Promise</h2>
+
+    <p id="demo"></p>
+
+    <script>
+
+        function myDisplayer(some) {
+
+            document.getElementById("demo").innerHTML = some;
+
+        }
+
+        function sum(a, b) {
+
+            var sum = a + b;
+
+            myDisplayer(sum);
+
+        }
+
+        let myPromise = new Promise(function (myResolve, myReject) {
+
+            // producing code may take some time
+
+            let x = 0; // some code (try to change x to 5)
+
+            if (x == 0) {
+
+                myResolve("OK"); // when successful
+
+            } else {
+
+                myReject("Error"); // when error
+
+            }
+
+        });
+
+        // consuming code - must wait for fulfilled promise
+
+        myPromise.then(
+
+            function (value) { sum(5, 5); }, // code is successful
+
+            function (error) { sum(error); } // code is error
+
+        );
+
+    </script>
+
+</body>
+
+</html>
+
+Anubhav Lal.Nov 23, 05:55 PM
+Profile Image
+yes
+
+VEER PATEL.Nov 23, 05:52 PM
+Profile Image
+i took the photo so that i dont have to open vs code and this class every now and then to check if i am correct
+
+VEER PATEL.Nov 23, 05:51 PM
+Profile Image
+<!DOCTYPE html>
+
+<html>
+
+<body>
+
+    <h2>JavaScript async / await</h2>
+
+    <h1 id="result"></h1>
+
+    <script>
+
+        async function add(a, b) {
+
+            let response = await a + b;
+
+            display(response);
+
+        }
+
+        function display(some) {
+
+            document.getElementById("result").innerHTML = some;
+
+        }
+
+        add(5, 20);
+
+    </script>
+
+</body>
+
+</html>
+
+Anubhav Lal.Nov 23, 05:41 PM
+Profile Image
+ok
+
+Anubhav Lal.Nov 22, 05:02 PM
+Profile Image
+sir my speakers have some issues let me resolve it and join back
+
+VEER PATEL.Nov 22, 05:02 PM
+Profile Image
+<h2>A static method is created with the static keyword and you can only call the method on the class itself</h2>
+
+<p id="hello"></p>
+
+<p id="hi"></p>
+
+<p id="welcome"></p>
+
+<script>
+
+    class Student {
+
+        constructor(name) {
+
+            this.studentname = name;
+
+        }
+
+        static hello() {
+
+            return "Hello !";
+
+        }
+
+        static welcome(x) {
+
+            return "Welcome " + x.studentname;
+
+        }
+
+        hi() {
+
+            return "Hi " + this.studentname;
+
+        }
+
+    }
+
+    myname = new Student("Anubhav Lal");
+
+    document.getElementById("hello").innerHTML = Student.hello();
+
+
+    document.getElementById("hi").innerHTML = myname.hi();
+
+    document.getElementById("welcome").innerHTML = Student.welcome(myname);
+
+</script>
+
+Anubhav Lal.Nov 15, 05:53 PM
+Profile Image
+<p id="details"></p>
+
+<script>
+
+    class Car {
+
+        constructor(brand) {
+
+            this.carname = brand;
+
+        }
+
+        present() {
+
+            return 'I have a ' + this.carname;
+
+        }
+
+    }
+
+    class Model extends Car {
+
+        constructor(brand, mod) {
+
+            super(brand);
+
+            this.model = mod;
+
+        }
+
+        show() {
+
+            return this.present() + ', it is a ' + this.model;
+
+        }
+
+    }
+
+    let myCar = new Model("Ford", "Mustang");
+
+    document.getElementById("details").innerHTML = myCar.show();
+
+
+</script>
+
+Anubhav Lal.Nov 15, 05:45 PM
+Profile Image
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript Classes</title>
+
+</head>
+
+<body>
+
+    <h1>Classes in JS</h1>
+
+    <p>A static method is created with the 'static' keyword and you can only call the method on the class itself.</p>
+
+    <p id="student1"></p>
+
+    <p id="student2"></p>
+
+    <script>
+
+        class Student {
+
+            constructor(name, year) {
+
+                this.name = name;
+
+                this.year = year;
+
+            }
+
+            age() {
+
+                let date = new Date();
+
+                return date.getFullYear() - this.year;
+
+            }
+
+        }
+
+        student1 = new Student("Riya", 2014);
+
+        document.getElementById("student1").innerHTML = "My name is " + student1.name + ". I am born in " + student1.year + ". And my age is: " + student1.age();
+
+        student2 = new Student("Tina", 2018);
+
+        document.getElementById("student2").innerHTML = "My name is " + student2.name + ". I am born in " + student2.year + ". And my age is: " + student2.age();
+
+    </script>
+
+</body>
+
+</html>
+
+mazidat.Nov 15, 05:38 PM
+Profile Image
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+
+</head>
+
+<body>
+
+    <h1>Click a Button to get a Time Based Greeting</h1>
+
+    <button onclick="myfunction()">Try it</button>
+
+    <p id="hour"></p>
+
+    <p id="greet"></p>
+
+    <script>
+
+        function myfunction() {
+
+            var greeting;
+
+            var hrx = new Date().getHours();
+
+            var tm_hrs = new Date().getHours();
+
+            var tm_mins = new Date().getMinutes();
+
+            var tm_secs = new Date().getSeconds();
+
+
+
+            if (hrx <= 12) {
+
+                greeting = "Good Morning";
+
+            }
+
+            else if ((hrx <= 16) && (hrx > 12)) {
+
+                greeting = "Good Afternoon";
+
+            }
+
+            else if ((hrx <= 19) && (hrx > 16)) {
+
+                greeting = "Good Evening";
+
+            }
+
+            else {
+
+                greeting = "Good Night";
+
+            }
+
+
+            // const pad = n => n.toString().padStart(2, "0");
+
+            // document.getElementById("hour").innerHTML = `The Current Time is: ${pad(tm_hrs)}:${pad(tm_mins)}:${pad(tm_secs)} <br>`;
+
+            document.getElementById("hour").innerHTML = "The Current Time is:" + tm_hrs + ":" + tm_mins + ":" + tm_secs + "<br>";
+
+            document.getElementById("greet").innerHTML = greeting;
+
+            setInterval(myfunction, 1);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
